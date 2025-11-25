@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SubmitPaymentOrderResponse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-api</a> &gt; <a href="index.source.html" class="el_package">org.openapitools.application.dtos.response</a> &gt; <span class="el_source">SubmitPaymentOrderResponse.java</span></div><h1>SubmitPaymentOrderResponse.java</h1><pre class="source lang-java linenums">package org.openapitools.application.dtos.response;
+
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
+import jakarta.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import jakarta.annotation.Generated;
+/**
+ * SubmitPaymentOrderResponse
+ */
+
+@Generated(value = &quot;org.openapitools.codegen.languages.SpringCodegen&quot;, date = &quot;2025-11-21T22:33:55.579947627Z[Etc/UTC]&quot;, comments = &quot;Generator version: 7.18.0-SNAPSHOT&quot;)
+public class SubmitPaymentOrderResponse {
+
+  private String paymentOrderId;
+
+  private String status;
+
+  public SubmitPaymentOrderResponse() {
+<span class="fc" id="L24">    super();</span>
+<span class="fc" id="L25">  }</span>
+
+  /**
+   * Constructor with only required parameters
+   */
+<span class="fc" id="L30">  public SubmitPaymentOrderResponse(String paymentOrderId, String status) {</span>
+<span class="fc" id="L31">    this.paymentOrderId = paymentOrderId;</span>
+<span class="fc" id="L32">    this.status = status;</span>
+<span class="fc" id="L33">  }</span>
+
+  public SubmitPaymentOrderResponse paymentOrderId(String paymentOrderId) {
+<span class="fc" id="L36">    this.paymentOrderId = paymentOrderId;</span>
+<span class="fc" id="L37">    return this;</span>
+  }
+
+  /**
+   * Get paymentOrderId
+   * @return paymentOrderId
+   */
+  @NotNull 
+  @Schema(name = &quot;paymentOrderId&quot;, requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty(&quot;paymentOrderId&quot;)
+  public String getPaymentOrderId() {
+<span class="fc" id="L48">    return paymentOrderId;</span>
+  }
+
+  public void setPaymentOrderId(String paymentOrderId) {
+<span class="fc" id="L52">    this.paymentOrderId = paymentOrderId;</span>
+<span class="fc" id="L53">  }</span>
+
+  public SubmitPaymentOrderResponse status(String status) {
+<span class="fc" id="L56">    this.status = status;</span>
+<span class="fc" id="L57">    return this;</span>
+  }
+
+  /**
+   * Get status
+   * @return status
+   */
+  @NotNull 
+  @Schema(name = &quot;status&quot;, requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty(&quot;status&quot;)
+  public String getStatus() {
+<span class="fc" id="L68">    return status;</span>
+  }
+
+  public void setStatus(String status) {
+<span class="fc" id="L72">    this.status = status;</span>
+<span class="fc" id="L73">  }</span>
+
+  @Override
+  public boolean equals(Object o) {
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">    if (this == o) {</span>
+<span class="nc" id="L78">      return true;</span>
+    }
+<span class="pc bpc" id="L80" title="2 of 4 branches missed.">    if (o == null || getClass() != o.getClass()) {</span>
+<span class="nc" id="L81">      return false;</span>
+    }
+<span class="fc" id="L83">    SubmitPaymentOrderResponse submitPaymentOrderResponse = (SubmitPaymentOrderResponse) o;</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">    return Objects.equals(this.paymentOrderId, submitPaymentOrderResponse.paymentOrderId) &amp;&amp;</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">        Objects.equals(this.status, submitPaymentOrderResponse.status);</span>
+  }
+
+  @Override
+  public int hashCode() {
+<span class="fc" id="L90">    return Objects.hash(paymentOrderId, status);</span>
+  }
+
+  @Override
+  public String toString() {
+<span class="fc" id="L95">    StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L96">    sb.append(&quot;class SubmitPaymentOrderResponse {\n&quot;);</span>
+<span class="fc" id="L97">    sb.append(&quot;    paymentOrderId: &quot;).append(toIndentedString(paymentOrderId)).append(&quot;\n&quot;);</span>
+<span class="fc" id="L98">    sb.append(&quot;    status: &quot;).append(toIndentedString(status)).append(&quot;\n&quot;);</span>
+<span class="fc" id="L99">    sb.append(&quot;}&quot;);</span>
+<span class="fc" id="L100">    return sb.toString();</span>
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">    if (o == null) {</span>
+<span class="nc" id="L109">      return &quot;null&quot;;</span>
+    }
+<span class="fc" id="L111">    return o.toString().replace(&quot;\n&quot;, &quot;\n    &quot;);</span>
+  }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

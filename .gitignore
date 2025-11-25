@@ -1,0 +1,82 @@
+############################################
+# Java & Maven
+############################################
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# Maven
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+mvnw
+mvnw.cmd
+
+############################################
+# IntelliJ IDEA / JetBrains
+############################################
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+############################################
+# Eclipse / STS
+############################################
+.project
+.classpath
+.settings/
+.springBeans
+
+############################################
+# Logs
+############################################
+logs/
+*.log
+*.log.*
+*.out
+
+############################################
+# OS Files
+############################################
+.DS_Store
+Thumbs.db
+
+############################################
+# OpenAPI Generator
+############################################
+# (No queremos subir carpetas generadas automáticamente)
+.openapi-generator/
+.openapi-generator-ignore
+
+# Si generas código dentro de /generated u otra carpeta
+generated/
+openapi/
+
+############################################
+# Docker
+############################################
+# Ignorar archivos generados por Docker al compilar
+docker-data/
+*.pid
+*.seed
+
+############################################
+# Jacoco
+############################################
+jacoco.exec
+jacoco/
+coverage/
+*.ec
+
+
+############################################
+# Otros temporales
+############################################
+*.tmp
+*.swp
+*.swo
+*.bak
+*.orig

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentOrderEntity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-api</a> &gt; <a href="index.source.html" class="el_package">org.openapitools.domain.entities</a> &gt; <span class="el_source">PaymentOrderEntity.java</span></div><h1>PaymentOrderEntity.java</h1><pre class="source lang-java linenums">package org.openapitools.domain.entities;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+
+<span class="fc" id="L10">@Setter</span>
+@Getter
+@Entity
+@Table(name = &quot;payment_orders&quot;)
+public class PaymentOrderEntity{
+
+    @Id
+    @Column(name = &quot;payment_order_id&quot;)
+<span class="fc" id="L18">    private String paymentOrderId;</span>
+
+    @Column(name = &quot;external_reference&quot;)
+<span class="nc" id="L21">    private String externalReference;</span>
+
+    @Column(name = &quot;debtor_iban&quot;)
+<span class="fc" id="L24">    private String debtorIban;</span>
+
+    @Column(name = &quot;creditor_iban&quot;)
+<span class="fc" id="L27">    private String creditorIban;</span>
+
+    @Column(name = &quot;amount&quot;)
+<span class="fc" id="L30">    private Double amount;</span>
+
+    @Column(name = &quot;currency&quot;)
+<span class="fc" id="L33">    private String currency;</span>
+
+    @Column(name = &quot;remittance_information&quot;)
+<span class="nc" id="L36">    private String remittanceInformation;</span>
+
+    @Column(name = &quot;requested_execution_date&quot;)
+<span class="nc" id="L39">    private LocalDate requestedExecutionDate;</span>
+
+    @Column(name = &quot;status&quot;)
+<span class="fc" id="L42">    private String status;</span>
+
+    @Column(name = &quot;last_update&quot;)
+<span class="fc" id="L45">    private OffsetDateTime lastUpdate;</span>
+
+<span class="fc" id="L47">    public PaymentOrderEntity() {}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

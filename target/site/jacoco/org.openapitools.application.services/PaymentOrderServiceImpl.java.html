@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentOrderServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-api</a> &gt; <a href="index.source.html" class="el_package">org.openapitools.application.services</a> &gt; <span class="el_source">PaymentOrderServiceImpl.java</span></div><h1>PaymentOrderServiceImpl.java</h1><pre class="source lang-java linenums">package org.openapitools.application.services;
+
+
+import org.openapitools.application.dtos.response.GetPaymentOrderStatusResponse;
+import org.openapitools.application.dtos.request.SubmitPaymentOrderRequest;
+import org.openapitools.application.dtos.response.SubmitPaymentOrderResponse;
+import org.openapitools.application.interfaces.PaymentOrderService;
+import org.openapitools.application.mapper.PaymentOrderMapper;
+import org.openapitools.domain.entities.PaymentOrderEntity;
+import org.openapitools.domain.services.PaymentOrderDomainService;
+import org.openapitools.infrastructure.PaymentOrderRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.OffsetDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+public class PaymentOrderServiceImpl implements PaymentOrderService {
+
+    private final PaymentOrderDomainService paymentOrderDomainService;
+<span class="fc" id="L25">    public PaymentOrderServiceImpl(PaymentOrderDomainService paymentOrderDomainService) {</span>
+<span class="fc" id="L26">     this.paymentOrderDomainService = paymentOrderDomainService;</span>
+<span class="fc" id="L27">    }</span>
+
+    // Guardamos el estado completo de la orden
+<span class="fc" id="L30">    private final Map&lt;String, GetPaymentOrderStatusResponse&gt; paymentOrders = new HashMap&lt;&gt;();</span>
+
+    @Override
+    public SubmitPaymentOrderResponse submitPaymentOrder(SubmitPaymentOrderRequest request) {
+
+<span class="fc" id="L35">        String generatedId = &quot;PO-&quot; + UUID.randomUUID().toString().substring(0, 8);</span>
+
+        // Mapear manualmente request a entidad
+<span class="fc" id="L38">        PaymentOrderEntity entity = PaymentOrderMapper.toEntity(request, generatedId);</span>
+<span class="fc" id="L39">        entity.setStatus(&quot;ACCEPTED&quot;);</span>
+<span class="fc" id="L40">        entity.setLastUpdate(OffsetDateTime.now());</span>
+        // Guardar
+<span class="fc" id="L42">        PaymentOrderEntity saved = paymentOrderDomainService.save(entity);</span>
+
+        // Construir response desde lo guardado
+<span class="fc" id="L45">        SubmitPaymentOrderResponse response = new SubmitPaymentOrderResponse();</span>
+<span class="fc" id="L46">        response.setPaymentOrderId(saved.getPaymentOrderId());</span>
+<span class="fc" id="L47">        response.setStatus(saved.getStatus());</span>
+
+<span class="fc" id="L49">        return response;</span>
+    }
+
+
+    @Override
+    public SubmitPaymentOrderResponse getPaymentOrder(String paymentOrderId) {
+<span class="fc" id="L55">        SubmitPaymentOrderResponse submitPaymentOrderResponse =new SubmitPaymentOrderResponse();</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (paymentOrderId == null) {</span>
+<span class="fc" id="L57">            return null;</span>
+        }
+<span class="fc" id="L59">        Optional&lt;PaymentOrderEntity&gt; paymentOrder = paymentOrderDomainService.findById(paymentOrderId);</span>
+<span class="fc" id="L60">        submitPaymentOrderResponse.setPaymentOrderId(paymentOrder.get().getPaymentOrderId());</span>
+<span class="fc" id="L61">        submitPaymentOrderResponse.setStatus(paymentOrder.get().getStatus());</span>
+<span class="fc" id="L62">        return submitPaymentOrderResponse;</span>
+    }
+
+    @Override
+    public GetPaymentOrderStatusResponse getPaymentOrderStatus(String paymentOrderId) {
+<span class="fc" id="L67">        GetPaymentOrderStatusResponse getPaymentOrderStatusResponse =new GetPaymentOrderStatusResponse();</span>
+<span class="fc" id="L68">        Optional&lt;PaymentOrderEntity&gt; paymentOrder = paymentOrderDomainService.findById(paymentOrderId);</span>
+<span class="fc" id="L69">        getPaymentOrderStatusResponse.setPaymentOrderId(paymentOrder.get().getPaymentOrderId());</span>
+<span class="fc" id="L70">        getPaymentOrderStatusResponse.setStatus(paymentOrder.get().getStatus());</span>
+<span class="fc" id="L71">        getPaymentOrderStatusResponse.setLastUpdate(paymentOrder.get().getLastUpdate());</span>
+<span class="fc" id="L72">        return getPaymentOrderStatusResponse;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

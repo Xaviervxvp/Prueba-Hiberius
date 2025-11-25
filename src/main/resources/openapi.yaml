@@ -1,0 +1,171 @@
+openapi: 3.0.3
+info:
+  description: API REST para gestión de órdenes de pago modernizada desde un servicio
+    SOAP legado.
+  title: Payment Order API
+  version: 1.0.0
+servers:
+- description: Local server
+  url: http://localhost:8080
+paths:
+  /payment-orders/payment-orders:
+    post:
+      operationId: submitPaymentOrder
+      requestBody:
+        content:
+          application/json:
+            example:
+              externalId: EXT-123
+              debtorIban: EC12DEBTOR
+              creditorIban: EC98CREDITOR
+              amount: 150.75
+              currency: USD
+              remittanceInfo: Factura 001-123
+              requestedExecutionDate: 2025-10-31
+            schema:
+              $ref: "#/components/schemas/SubmitPaymentOrderRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                paymentOrderId: PO-0001
+                status: ACCEPTED
+              schema:
+                $ref: "#/components/schemas/SubmitPaymentOrderResponse"
+          description: Orden creada correctamente
+      summary: Crea una nueva orden de pago
+      tags:
+      - PaymentOrders
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+      x-tags:
+      - tag: PaymentOrders
+  /payment-orders/payment-orders/{paymentOrderId}:
+    get:
+      operationId: getPaymentOrder
+      parameters:
+      - explode: false
+        in: path
+        name: paymentOrderId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                paymentOrderId: PO-0001
+                status: ACCEPTED
+              schema:
+                $ref: "#/components/schemas/SubmitPaymentOrderResponse"
+          description: Información de la orden
+      summary: Obtiene información de una orden de pago
+      tags:
+      - PaymentOrders
+      x-accepts:
+      - application/json
+      x-tags:
+      - tag: PaymentOrders
+  /payment-orders/payment-orders/{paymentOrderId}/status:
+    get:
+      operationId: getPaymentOrderStatus
+      parameters:
+      - explode: false
+        in: path
+        name: paymentOrderId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                paymentOrderId: PO-0001
+                status: SETTLED
+                lastUpdate: 2025-10-30T16:25:30Z
+              schema:
+                $ref: "#/components/schemas/GetPaymentOrderStatusResponse"
+          description: Estado actual de la orden
+      summary: Obtiene el estado actual de una orden de pago
+      tags:
+      - PaymentOrders
+      x-accepts:
+      - application/json
+      x-tags:
+      - tag: PaymentOrders
+components:
+  schemas:
+    SubmitPaymentOrderRequest:
+      example:
+        creditorIban: creditorIban
+        amount: 0.8008281904610115
+        requestedExecutionDate: 2000-01-23
+        debtorIban: debtorIban
+        externalId: externalId
+        currency: currency
+        remittanceInfo: remittanceInfo
+      properties:
+        externalId:
+          type: string
+        debtorIban:
+          type: string
+        creditorIban:
+          type: string
+        amount:
+          format: double
+          type: number
+        currency:
+          type: string
+        remittanceInfo:
+          nullable: true
+          type: string
+        requestedExecutionDate:
+          format: date
+          type: string
+      required:
+      - amount
+      - creditorIban
+      - currency
+      - debtorIban
+      - externalId
+      - requestedExecutionDate
+      type: object
+    SubmitPaymentOrderResponse:
+      example:
+        paymentOrderId: paymentOrderId
+        status: status
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+      required:
+      - paymentOrderId
+      - status
+      type: object
+    GetPaymentOrderStatusResponse:
+      example:
+        paymentOrderId: paymentOrderId
+        lastUpdate: 2000-01-23T04:56:07.000+00:00
+        status: status
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+        lastUpdate:
+          format: date-time
+          type: string
+      required:
+      - lastUpdate
+      - paymentOrderId
+      - status
+      type: object
+

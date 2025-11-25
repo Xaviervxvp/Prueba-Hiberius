@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentOrderDomainService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">payment-api</a> &gt; <a href="index.source.html" class="el_package">org.openapitools.domain.services</a> &gt; <span class="el_source">PaymentOrderDomainService.java</span></div><h1>PaymentOrderDomainService.java</h1><pre class="source lang-java linenums">package org.openapitools.domain.services;
+
+import org.openapitools.domain.entities.PaymentOrderEntity;
+import org.openapitools.domain.interfaces.PaymentOrder;
+import org.openapitools.infrastructure.PaymentOrderRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+public class PaymentOrderDomainService implements PaymentOrder {
+
+    private final PaymentOrderRepository repository;
+
+<span class="fc" id="L18">    public PaymentOrderDomainService(PaymentOrderRepository repository) {</span>
+<span class="fc" id="L19">        this.repository = repository;</span>
+<span class="fc" id="L20">    }</span>
+
+    @Override
+    public PaymentOrderEntity save(PaymentOrderEntity order) {
+<span class="fc" id="L24">        String id = &quot;PO-&quot; + UUID.randomUUID();</span>
+<span class="fc" id="L25">        order.setPaymentOrderId(id);</span>
+<span class="fc" id="L26">        order.setStatus(&quot;ACCEPTED&quot;);</span>
+<span class="fc" id="L27">        order.setLastUpdate(OffsetDateTime.now());</span>
+
+<span class="fc" id="L29">        return repository.save(order);</span>
+
+    }
+
+    @Override
+    public Optional&lt;PaymentOrderEntity&gt; findById(String id) {
+<span class="fc" id="L35">        return Optional.ofNullable(repository.findById(id).orElseThrow(() -&gt; new RuntimeException(&quot;PaymentOrder not found: &quot; + id)));</span>
+    }
+
+    @Override
+    public List&lt;PaymentOrderEntity&gt; findByStatus(String status) {
+<span class="fc" id="L40">        return repository.findByStatus(status);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
